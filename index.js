@@ -279,6 +279,11 @@
         const p = Math.min(1, Math.max(0, 1 - tops[i + 1] / vh));
         slide.style.transform = `scale(${1 - p * 0.15})`;
         slide.style.setProperty('--dim', p);
+        if (p >= 0.1) {
+          slide.style.border = "1px solid var(--color-secondary)"
+        } else if (p <= 0.1) {
+          slide.style.border = "1px solid transparent"
+        }
       });
     };
 

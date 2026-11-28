@@ -1557,6 +1557,7 @@ h4 {
     text-align: center;
     background: var(--color-bg);
     transform-origin: center center;
+    transition: border 1s ease;
     will-change: transform;
 }
 
