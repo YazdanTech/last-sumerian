@@ -74,10 +74,11 @@
 }
 
 @property --orbit-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: true;
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: true;
 }
+
 /* ---------- Reset & Base ---------- */
 
 *,
@@ -1938,6 +1939,11 @@ h4 {
 }
 
 /* ---------- Projects in Development ---------- */
+.section-projects {
+    border-bottom: 1px solid var(--color-primary-light);
+    box-shadow: 0px 30px 40px black;
+    z-index: 1;
+}
 
 .projects-list {
     display: grid;
@@ -2025,6 +2031,12 @@ h4 {
 }
 
 /* ---------- Collaborations ---------- */
+
+.section-collaborations {
+    border-top: 1px solid var(--color-primary-light);
+    box-shadow: 0px -30px 40px black;
+    z-index: 1;
+}
 
 .collab-grid {
     display: grid;
