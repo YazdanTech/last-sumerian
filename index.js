@@ -309,6 +309,44 @@
       });
     });
   };
+
+  const initExpertiseStacks = () => {
+  document.querySelectorAll('.expertise-gallery').forEach((gallery) => {
+    const items = [...gallery.querySelectorAll('.stack-item')];
+    const controls = gallery.querySelector('.stack-controls');
+    const n = items.length;
+    if (!n) return;
+    if (n < 2) { if (controls) controls.hidden = true; return; }
+
+    let current = 0;
+    let locked = false;
+    const DURATION = 1000; // keep in sync with CSS transition
+
+    const render = () => {
+      items.forEach((item, i) => {
+        const pos = (i - current + n) % n;
+        item.dataset.pos = pos < 3 ? pos : 'hidden';
+        item.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
+        const btn = item.querySelector('.orbit-button');
+        if (btn) btn.tabIndex = pos === 0 ? 0 : -1;
+      });
+    };
+
+    const go = (dir) => {
+      if (locked) return;
+      locked = true;
+      current = (current + dir + n) % n;
+      render();
+      setTimeout(() => { locked = false; }, DURATION);
+    };
+
+    gallery.querySelector('[data-stack-nav="next"]').addEventListener('click', () => go(1));
+    gallery.querySelector('[data-stack-nav="prev"]').addEventListener('click', () => go(-1));
+
+    render();
+  });
+};
+
   /* ---------- Init ---------- */
 
   const init = () => {
@@ -320,6 +358,7 @@
     initProductionsSnap();
     initMarquee();
     initExpertiseScroller();
+    initExpertiseStacks();
   };
 
   if (document.readyState === 'loading') {
