@@ -417,7 +417,7 @@ h4 {
 
 .section-transition {
     position: relative;
-    min-height: 100svh;
+    min-height: 200svh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -811,6 +811,7 @@ h4 {
 
 .production-title {
     font-size: var(--font-size-2xl);
+    text-shadow:2px 2px 1px black;
     stroke: #0e0e10;
     stroke-width: 2px;
     font-family: var(--font-family-special);
@@ -819,15 +820,10 @@ h4 {
 
 .production-description {
     max-width: 52ch;
+    text-shadow:2px 2px 1px black;
     color: var(--color-text-muted);
 }
 
-.production-details {
-    border: 1px solid var(--color-bg);
-    backdrop-filter: brightness(0.8) grayscale(1) blur(2px);
-    background-color: var(--color-bg-faded-black);
-    padding:10px;
-}
 
 .production-actions {
     display: flex;
@@ -2089,7 +2085,7 @@ h4 {
 
 .section-transition-brands {
     position: relative;
-    min-height: 100svh;
+    min-height: 120svh;
     overflow: hidden;
     display: flex;
     align-items: center;

@@ -108,14 +108,15 @@
     letter-spacing: 1px;
     font-size: var(--font-size-sm);
     color: var(--color-text-muted);
-    transition: var(--transition-fast);
+    transition: var(--transition-slow);
 }
 
 .footer-nav a:hover,
 .footer-nav a:focus-visible,
 .footer-connect a:hover,
 .footer-connect a:focus-visible {
-    color: var(--color-secondary-light);
+    color: var(--color-text);
+    transition: all ease 0.3s
 }
 
 .footer-connect svg {

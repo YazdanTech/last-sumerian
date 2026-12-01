@@ -44,21 +44,18 @@
   <!-- Fixed background stage: layers swap as each section scrolls past -->
   <div class="stage-background" aria-hidden="true">
     <div class="stage-layer stage-layer-video is-active" data-stage-for="hero-transition">
-      <video class="stage-media" muted loop playsinline preload="metadata"
-        poster="./assets/images/new/universe-3.png">
+      <video class="stage-media" muted loop playsinline preload="metadata" poster="./assets/images/new/universe-3.png">
         <source src="./assets/videos/39.1-invideo-seedance_2_0 (3).mp4" type="video/mp4">
       </video>
     </div>
     <div class="stage-layer stage-layer-video" data-stage-for="about-transition">
       <!-- <img class="stage-media" src="./assets/images/c9b6c05d96cc6a582f05fc61cbbb41c9.jpg" alt="" loading="lazy"> -->
-      <video class="stage-media" muted loop playsinline preload="metadata"
-        poster="./assets/images/new/universe-3.png">
+      <video class="stage-media" muted loop playsinline preload="metadata" poster="./assets/images/new/universe-3.png">
         <source src="./assets/videos/hf_20260731_123210_ba06cd73-b209-4095-bb86-d18632b7edec.mp4" type="video/mp4">
       </video>
     </div>
     <div class="stage-layer stage-layer-video is-active" data-stage-for="development-transition">
-      <video class="stage-media" muted loop playsinline preload="metadata"
-        poster="./assets/images/new/universe-3.png">
+      <video class="stage-media" muted loop playsinline preload="metadata" poster="./assets/images/new/universe-3.png">
         <source src="./assets/videos/Seedance_2_Timeline_Promp...ly_while_remaining_hidden.mp4" type="video/mp4">
       </video>
     </div>
@@ -233,8 +230,8 @@
         </header>
 
         <figure class="about-media">
-          <img class="about-image" src="./assets/images/Meysam.jpeg"
-            alt="Meysam Deris, founder of Last Sumerian" loading="lazy">
+          <img class="about-image" src="./assets/images/Meysam.jpeg" alt="Meysam Deris, founder of Last Sumerian"
+            loading="lazy">
           <figcaption class="about-caption">
             <span class="about-caption-name">Meysam Deris</span>
             <span class="about-caption-role">Founder · Filmmaker &amp; Visual Artist</span>
@@ -877,7 +874,7 @@
     </section>
 
     <!-- PROJECTS IN DEVELOPMENT -->
-    <section class="section section-projects" id="projects-in-development" aria-labelledby="projects-title">
+    <!-- <section class="section section-projects" id="projects-in-development" aria-labelledby="projects-title">
       <h2 class="section-title" id="projects-title">Projects in Development</h2>
       <p class="section-intro">Upcoming films and series available for potential partnerships and investment.</p>
 
@@ -909,7 +906,7 @@
           </article>
         </li>
       </ul>
-    </section>
+    </section> -->
 
     <!-- BETWEEN: brands marquee -->
     <div class="section-transition section-transition-brands" data-stage="brands-transition">
@@ -986,9 +983,11 @@
       </div>
 
       <div class="collab-actions">
-        <a class="button button-secondary" href="./contact/?type=partner">Become a Partner</a>
-        <a class="button button-secondary" href="./contact/?type=sponsor">Sponsor a Production</a>
-        <a class="button button-secondary" href="./contact/?type=invest">Explore Investment Opportunities</a>
+        <a class="button button-secondary" data-wa-type="partner" href="./contact/?type=partner">Become a Partner</a>
+        <a class="button button-secondary" data-wa-type="sponsor" href="./contact/?type=sponsor">Sponsor a
+          Production</a>
+        <a class="button button-secondary" data-wa-type="invest" href="./contact/?type=invest">Explore Investment
+          Opportunities</a>
       </div>
     </section>
 
@@ -1101,6 +1100,8 @@
   <script src="./index.js" defer></script>
   <script src="./hero.js" defer></script>
   <script src="./brands.js" defer></script>
+  <script src="./config.js"></script>
+<script src="./whatsapp-cta.js"></script>
 </body>
 
 </html>
