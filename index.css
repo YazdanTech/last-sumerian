@@ -6,7 +6,7 @@
     --color-text: #ffffff;
     --color-text-muted: rgba(255, 255, 255, 0.507);
     --color-text-on-primary: var(--color-secondary);
-    --color-bg-faded-black: rgba(0, 0, 0, 0.13);
+    --color-bg-faded-black: rgba(0, 0, 0, 0.26);
 
     --color-border: rgba(61, 61, 61, 0.699);
 
@@ -822,6 +822,13 @@ h4 {
     color: var(--color-text-muted);
 }
 
+.production-details {
+    border: 1px solid var(--color-bg);
+    backdrop-filter: brightness(0.8) grayscale(1) blur(2px);
+    background-color: var(--color-bg-faded-black);
+    padding:10px;
+}
+
 .production-actions {
     display: flex;
     flex-wrap: wrap;
@@ -1521,14 +1528,6 @@ h4 {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-
-    .expertise-lines span,
-    .expertise-lines span::after {
-        animation: none;
-    }
-}
-
 .expertise {
     position: relative;
 }
@@ -1993,6 +1992,38 @@ h4 {
     to {
         --orbit-angle: 360deg;
     }
+}
+
+@media (min-width: 900px) {
+  .expertise-slide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    grid-template-rows: 1fr auto auto auto 1fr; /* empty top/bottom rows absorb the extra height */
+    column-gap: var(--space-7);
+    row-gap: 0;
+    align-items: center;
+    text-align: left;
+  }
+
+  /* top spacer row */
+  .expertise-slide::before {
+    content: "";
+    grid-column: 1;
+  }
+
+  /* title, description, button */
+  .expertise-slide > :not(.expertise-shapes):not(.expertise-gallery) {
+    grid-column: 1;
+    justify-self: start;
+    margin: 0 0 var(--space-5);
+  }
+
+  /* images span all rows on the right */
+  .expertise-gallery {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+  }
 }
 
 /* ---------- Projects in Development ---------- */
@@ -2467,3 +2498,4 @@ h4 {
     will-change: transform, opacity;
     backface-visibility: hidden;
 }
+
