@@ -16,6 +16,7 @@
   <meta name="theme-color" content="#000000">
   <link rel="stylesheet" href="./index.css">
   <link rel="stylesheet" href="./footer.css">
+  <link rel="stylesheet" href="./hero-1.css">
 
   <!-- font and stuff -->
 
@@ -72,7 +73,7 @@
   <main class="page-content">
 
     <!-- HERO -->
-    <section class="section section-hero" id="hero" data-stage="hero" aria-labelledby="hero-title">
+    <!-- <section class="section section-hero" id="hero" data-stage="hero" aria-labelledby="hero-title">
       <div class="hero-track" data-hero-track>
         <div class="hero-stage" data-hero-stage>
 
@@ -85,7 +86,6 @@
           </div>
           <div class="hero-gradient" aria-hidden="true"></div>
 
-          <!-- 1.5s → 24.8s : 7 scenes -->
           <div class="scene scene-1" data-scene="1" data-fx="b">
             <p class="scene-text" data-split>Before cinema had limits.</p>
           </div>
@@ -114,7 +114,6 @@
             <p class="scene-text" data-split>Built for partners who think bigger.</p>
           </div>
 
-          <!-- 22s → end -->
           <div class="hero-content" data-hero-content>
             <h1 class="hero-title" id="hero-title" data-reveal data-title>
               <span class="liquid-text-three">Last Sumerian</span>
@@ -146,7 +145,74 @@
 
         </div>
       </div>
+    </section> -->
+
+    <section class="hero" id="hero">
+      <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="auto">
+        <source src="./assets/videos/hero/hero-background.mp4" type="video/mp4">
+      </video>
+      <div class="hero__overlay"></div>
+
+      <div class="hero-content" data-hero-content>
+        <h1 class="hero-title" id="hero-title" data-reveal data-title>
+          <span class="liquid-text-three">Last Sumerian</span>
+        </h1>
+        <p class="hero-eyebrow liquid-text-2" data-reveal>independent film studio</p>
+        <div class="hero-actions" data-reveal data-actions>
+          <a class="button button-primary" href="https://www.youtube.com/@meysamderees" target="_blank"
+            rel="noopener">Expertise</a>
+
+          <a class="button button-secondary" href="https://www.youtube.com/@meysamderees" target="_blank"
+            rel="noopener">Contact us</a>
+        </div>
+      </div>
+
+      <div class="hero__bottom">
+        <div class="hero__content" data-ui>
+          <p class="hero__quote">Ancient stories, reborn through artificial minds.</p>
+          <div class="hero__actions">
+            <a href="#expertise" class="btn btn--primary">Our Expertise</a>
+            <a href="#contact" class="btn btn--ghost">Contact Us</a>
+          </div>
+        </div>
+
+        <div class="hero__controls" data-ui>
+          <button class="ctrl" id="soundBtn" aria-label="Toggle sound" aria-pressed="false">
+            <svg class="icon icon--off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+            <svg class="icon icon--on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" hidden>
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+          </button>
+          <button class="ctrl" id="pauseBtn" aria-label="Pause video" aria-pressed="false">
+            <svg class="icon icon--pause" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4" height="16" />
+              <rect x="14" y="4" width="4" height="16" />
+            </svg>
+            <svg class="icon icon--play" viewBox="0 0 24 24" fill="currentColor" hidden>
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+          </button>
+          <button class="ctrl" id="fullBtn" aria-label="Full screen">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+              <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+              <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+              <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+            </svg>
+          </button>
+        </div>
+      </div>
     </section>
+
     <!-- BETWEEN: hero to productions -->
     <div class="section-transition" data-stage="hero-transition" aria-hidden="true"></div>
 
@@ -433,141 +499,144 @@
               </button>
             </div>
           </div>
-          <a class="button button-primary expertise-cta" data-wa-type="worldbuilding" href="/contact/?service=worldbuilding"">Let’s Build a
+          <a class="button button-primary expertise-cta" data-wa-type="worldbuilding"
+            href="/contact/?service=worldbuilding"">Let’s Build a
             World</a>
         </article>
 
-        <article class="expertise-slide" id="expertise-character-design">
-          <div class="expertise-shapes" aria-hidden="true">
-            <span class="s1"></span><span class="s2"></span><span class="s3"></span>
-          </div>
-          <h4 class="expertise-title">Character Design &amp; Development</h4>
-          <p class="expertise-description">We bring original characters to life through distinctive visual identities,
-            personalities, backstories, and emotional depth. From human protagonists to futuristic humanoids, creatures,
-            and artificial beings, we design characters that audiences remember.</p>
-          <div class="expertise-gallery">
-            <ul class="expertise-stack">
-              <li class="stack-item">
-                <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-1.png">
-                  <img class="orbit-image" src="./assets/images/new/character-1.png" alt="Character concept 1"
-                    loading="lazy">
-                </button>
-              </li>
-              <li class="stack-item">
-                <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-2.png">
-                  <img class="orbit-image" src="./assets/images/new/character-2.png" alt="Character concept 2"
-                    loading="lazy">
-                </button>
-              </li>
-              <li class="stack-item">
-                <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-3.png">
-                  <img class="orbit-image" src="./assets/images/new/character-3.png" alt="Character concept 3"
-                    loading="lazy">
-                </button>
-              </li>
-              <li class="stack-item">
-                <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-4.png">
-                  <img class="orbit-image" src="./assets/images/new/character-4.png" alt="Character concept 4"
-                    loading="lazy">
-                </button>
-              </li>
-              <li class="stack-item">
-                <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-5.png">
-                  <img class="orbit-image" src="./assets/images/new/character-5.png" alt="Character concept 5"
-                    loading="lazy">
-                </button>
-              </li>
-              <li class="stack-item">
-                <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-6.png">
-                  <img class="orbit-image" src="./assets/images/new/character-6.png" alt="Character concept 6"
-                    loading="lazy">
-                </button>
-              </li>
-              <li class="stack-item">
-                <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-7.png">
-                  <img class="orbit-image" src="./assets/images/new/character-7.png" alt="Character concept 7"
-                    loading="lazy">
-                </button>
-              </li>
-              <li class="stack-item">
-                <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-8.png">
-                  <img class="orbit-image" src="./assets/images/new/character-8.png" alt="Character concept 8"
-                    loading="lazy">
-                </button>
-              </li>
-              <li class="stack-item">
-                <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-9.png">
-                  <img class="orbit-image" src="./assets/images/new/character-9.png" alt="Character concept 9"
-                    loading="lazy">
-                </button>
-              </li>
-              <li class="stack-item">
-                <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-10.png">
-                  <img class="orbit-image" src="./assets/images/new/character-10.png" alt="Character concept 10"
-                    loading="lazy">
-                </button>
-              </li>
-              <li class="stack-item">
-                <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-11.png">
-                  <img class="orbit-image" src="./assets/images/new/character-11.png" alt="Character concept 11"
-                    loading="lazy">
-                </button>
-              </li>
-              <li class="stack-item">
-                <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-12.png">
-                  <img class="orbit-image" src="./assets/images/new/character-12.png" alt="Character concept 12"
-                    loading="lazy">
-                </button>
-              </li>
-              <li class="stack-item">
-                <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-13.png">
-                  <img class="orbit-image" src="./assets/images/new/character-13.png" alt="Character concept 13"
-                    loading="lazy">
-                </button>
-              </li>
-              <li class="stack-item">
-                <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-14.png">
-                  <img class="orbit-image" src="./assets/images/new/character-14.png" alt="Character concept 14"
-                    loading="lazy">
-                </button>
-              </li>
-              <li class="stack-item">
-                <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-15.png">
-                  <img class="orbit-image" src="./assets/images/new/character-15.png" alt="Character concept 15"
-                    loading="lazy">
-                </button>
-              </li>
-              <li class="stack-item">
-                <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-16.png">
-                  <img class="orbit-image" src="./assets/images/new/character-16.png" alt="Character concept 16"
-                    loading="lazy">
-                </button>
-              </li>
-              <li class="stack-item">
-                <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-17.png">
-                  <img class="orbit-image" src="./assets/images/new/character-17.png" alt="Character concept 17"
-                    loading="lazy">
-                </button>
-              </li>
-            </ul>
-
-            <div class="stack-controls">
-              <button class="stack-btn" type="button" data-stack-nav="prev" aria-label="Previous image">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M15 6l-6 6 6 6" />
-                </svg>
-              </button>
-              <button class="stack-btn" type="button" data-stack-nav="next" aria-label="Next image">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M9 6l6 6-6 6" />
-                </svg>
-              </button>
+        <article class=" expertise-slide" id="expertise-character-design">
+            <div class="expertise-shapes" aria-hidden="true">
+              <span class="s1"></span><span class="s2"></span><span class="s3"></span>
             </div>
-          </div>
-          <a class="button button-primary expertise-cta" data-wa-type="character-design" href="/contact/?service=character-design">Build Your
-            Character</a>
+            <h4 class="expertise-title">Character Design &amp; Development</h4>
+            <p class="expertise-description">We bring original characters to life through distinctive visual identities,
+              personalities, backstories, and emotional depth. From human protagonists to futuristic humanoids,
+              creatures,
+              and artificial beings, we design characters that audiences remember.</p>
+            <div class="expertise-gallery">
+              <ul class="expertise-stack">
+                <li class="stack-item">
+                  <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-1.png">
+                    <img class="orbit-image" src="./assets/images/new/character-1.png" alt="Character concept 1"
+                      loading="lazy">
+                  </button>
+                </li>
+                <li class="stack-item">
+                  <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-2.png">
+                    <img class="orbit-image" src="./assets/images/new/character-2.png" alt="Character concept 2"
+                      loading="lazy">
+                  </button>
+                </li>
+                <li class="stack-item">
+                  <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-3.png">
+                    <img class="orbit-image" src="./assets/images/new/character-3.png" alt="Character concept 3"
+                      loading="lazy">
+                  </button>
+                </li>
+                <li class="stack-item">
+                  <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-4.png">
+                    <img class="orbit-image" src="./assets/images/new/character-4.png" alt="Character concept 4"
+                      loading="lazy">
+                  </button>
+                </li>
+                <li class="stack-item">
+                  <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-5.png">
+                    <img class="orbit-image" src="./assets/images/new/character-5.png" alt="Character concept 5"
+                      loading="lazy">
+                  </button>
+                </li>
+                <li class="stack-item">
+                  <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-6.png">
+                    <img class="orbit-image" src="./assets/images/new/character-6.png" alt="Character concept 6"
+                      loading="lazy">
+                  </button>
+                </li>
+                <li class="stack-item">
+                  <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-7.png">
+                    <img class="orbit-image" src="./assets/images/new/character-7.png" alt="Character concept 7"
+                      loading="lazy">
+                  </button>
+                </li>
+                <li class="stack-item">
+                  <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-8.png">
+                    <img class="orbit-image" src="./assets/images/new/character-8.png" alt="Character concept 8"
+                      loading="lazy">
+                  </button>
+                </li>
+                <li class="stack-item">
+                  <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-9.png">
+                    <img class="orbit-image" src="./assets/images/new/character-9.png" alt="Character concept 9"
+                      loading="lazy">
+                  </button>
+                </li>
+                <li class="stack-item">
+                  <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-10.png">
+                    <img class="orbit-image" src="./assets/images/new/character-10.png" alt="Character concept 10"
+                      loading="lazy">
+                  </button>
+                </li>
+                <li class="stack-item">
+                  <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-11.png">
+                    <img class="orbit-image" src="./assets/images/new/character-11.png" alt="Character concept 11"
+                      loading="lazy">
+                  </button>
+                </li>
+                <li class="stack-item">
+                  <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-12.png">
+                    <img class="orbit-image" src="./assets/images/new/character-12.png" alt="Character concept 12"
+                      loading="lazy">
+                  </button>
+                </li>
+                <li class="stack-item">
+                  <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-13.png">
+                    <img class="orbit-image" src="./assets/images/new/character-13.png" alt="Character concept 13"
+                      loading="lazy">
+                  </button>
+                </li>
+                <li class="stack-item">
+                  <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-14.png">
+                    <img class="orbit-image" src="./assets/images/new/character-14.png" alt="Character concept 14"
+                      loading="lazy">
+                  </button>
+                </li>
+                <li class="stack-item">
+                  <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-15.png">
+                    <img class="orbit-image" src="./assets/images/new/character-15.png" alt="Character concept 15"
+                      loading="lazy">
+                  </button>
+                </li>
+                <li class="stack-item">
+                  <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-16.png">
+                    <img class="orbit-image" src="./assets/images/new/character-16.png" alt="Character concept 16"
+                      loading="lazy">
+                  </button>
+                </li>
+                <li class="stack-item">
+                  <button class="orbit-button" type="button" data-full-src="./assets/images/new/character-17.png">
+                    <img class="orbit-image" src="./assets/images/new/character-17.png" alt="Character concept 17"
+                      loading="lazy">
+                  </button>
+                </li>
+              </ul>
+
+              <div class="stack-controls">
+                <button class="stack-btn" type="button" data-stack-nav="prev" aria-label="Previous image">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 6l-6 6 6 6" />
+                  </svg>
+                </button>
+                <button class="stack-btn" type="button" data-stack-nav="next" aria-label="Next image">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 6l6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <a class="button button-primary expertise-cta" data-wa-type="character-design"
+              href="/contact/?service=character-design">Build Your
+              Character</a>
         </article>
 
         <article class="expertise-slide" id="expertise-original-ip">
@@ -622,7 +691,8 @@
               </button>
             </div>
           </div>
-          <a class="button button-primary expertise-cta" data-wa-type="original-ip" href="/contact/?service=original-ip">Begin Your IP
+          <a class="button button-primary expertise-cta" data-wa-type="original-ip"
+            href="/contact/?service=original-ip">Begin Your IP
             Creation
             Journey</a>
         </article>
@@ -669,7 +739,8 @@
               </button>
             </div>
           </div>
-          <a class="button button-primary expertise-cta" data-wa-type="story-development" href="/contact/?service=story-development">Develop Your
+          <a class="button button-primary expertise-cta" data-wa-type="story-development"
+            href="/contact/?service=story-development">Develop Your
             Story</a>
         </article>
 
@@ -750,7 +821,8 @@
               </button>
             </div>
           </div>
-          <a class="button button-primary expertise-cta" data-wa-type="visual-development" href="/contact/?service=visual-development">Visualize Your
+          <a class="button button-primary expertise-cta" data-wa-type="visual-development"
+            href="/contact/?service=visual-development">Visualize Your
             Idea</a>
         </article>
 
@@ -796,7 +868,8 @@
               </button>
             </div>
           </div>
-          <a class="button button-primary expertise-cta" data-wa-type="previs" href="/contact/?service=previs">Build Your
+          <a class="button button-primary expertise-cta" data-wa-type="previs" href="/contact/?service=previs">Build
+            Your
             Universe</a>
         </article>
 
@@ -858,7 +931,8 @@
               </button>
             </div>
           </div>
-          <a class="button button-primary expertise-cta" data-wa-type="ai-production" href="/contact/?service=ai-production">See Your Vision in Motion</a>
+          <a class="button button-primary expertise-cta" data-wa-type="ai-production"
+            href="/contact/?service=ai-production">See Your Vision in Motion</a>
         </article>
 
       </div>
@@ -1098,11 +1172,11 @@
   </main>
 
   <script src="./index.js" defer></script>
-  <script src="./hero.js" defer></script>
+  <!-- <script src="./hero.js" defer></script> -->
   <script src="./brands.js" defer></script>
+  <script src="./hero-1.js" defer></script>
   <script src="./config.js"></script>
-<script src="./whatsapp-cta.js"></script>
+  <script src="./whatsapp-cta.js"></script>
 </body>
 
 </html>
-
