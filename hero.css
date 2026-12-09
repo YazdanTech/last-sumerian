@@ -52,6 +52,7 @@
     text-align: center;
     gap: 1rem;
     padding: 0 1.5rem;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
 }
 
 .hero-title {
@@ -118,37 +119,54 @@
 .hero__controls {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    gap: var(--space-5);
     flex-shrink: 0;
     transition: var(--transition-normal);
 }
 
 .ctrl {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 44px;
     height: 44px;
     padding: 0;
-    border-radius: var(--radius-full);
-    border: 1px solid var(--color-border);
-    background: var(--color-bg-faded-black);
+    border: 0;
+    background: none;
     color: var(--color-text);
     cursor: pointer;
-    backdrop-filter: blur(6px);
-    transition: var(--transition-normal);
+    transition: color 0.3s ease;
 }
 
-.ctrl:hover {
+/* the rotated shape (border + background) */
+.ctrl::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--color-primary-light);
+    background: var(--color-bg-faded-black);
+    border-radius: 0;
+    transform: rotate(45deg);
+    backdrop-filter: blur(6px);
+    transition: border-radius 0.4s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease, border-color 0.3s ease;
+}
+
+/* icon stays upright, above the shape */
+.ctrl .icon { position: relative; z-index: 1; }
+
+.ctrl:hover { color: var(--color-secondary); }
+.ctrl:hover::before {
     background: var(--color-surface-strong);
     border-color: var(--color-secondary);
-    color: var(--color-secondary);
 }
 
+/* state change: diamond becomes circle */
 .icon { width: 20px; height: 20px; }
 .icon[hidden] { display: none; }
 
-.hero.is-immersive [data-ui] {
+.hero.is-immersive [data-ui],
+.hero.is-immersive [data-hero-content] {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;

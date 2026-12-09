@@ -13,7 +13,7 @@
         source.src = source.dataset.src;
         source.removeAttribute('data-src');
         video.load();
-        video.play().catch(() => {});
+        video.play().catch(() => { });
     };
     const conn = navigator.connection;
     if (!(conn && conn.saveData)) {
@@ -26,9 +26,17 @@
 
     /* ---------- Scroll blackout + scroll lock ---------- */
     let p = window.scrollY > 0 ? 1 : 0;   // 0 = clear, 1 = black
-    const WHEEL_K = 0.0015;
-    const TOUCH_K = 0.004;
+    const WHEEL_K = 0.000375;
+    const TOUCH_K = 0.001;
     const clamp = (v) => Math.min(1, Math.max(0, v));
+    const exitImmersive = () => {
+        if (!hero.classList.contains('is-immersive')) return;
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (document.fullscreenElement || document.webkitFullscreenElement) exit.call(document);
+        hero.classList.remove('is-immersive');
+        fullBtn.classList.remove('is-active');
+        toggleIcons(fullBtn, '.icon--enter', '.icon--exit', false);
+    };
     const apply = () => { blackout.style.opacity = p; };
     apply();
 
@@ -44,11 +52,12 @@
         return false;
     };
 
-    window.addEventListener('wheel', (e) => handleDelta(e.deltaY, WHEEL_K, e), { passive: false });
+    window.addEventListener('wheel', (e) => { exitImmersive(); handleDelta(e.deltaY, WHEEL_K, e); }, { passive: false });
 
     let lastY = 0;
     window.addEventListener('touchstart', (e) => { lastY = e.touches[0].clientY; }, { passive: true });
     window.addEventListener('touchmove', (e) => {
+        exitImmersive();
         const y = e.touches[0].clientY;
         const dy = lastY - y;
         lastY = y;
@@ -58,6 +67,7 @@
     window.addEventListener('keydown', (e) => {
         const map = { ArrowDown: 100, PageDown: 300, ' ': 300, ArrowUp: -100, PageUp: -300 };
         if (e.key in map) handleDelta(map[e.key], WHEEL_K, e);
+        if (e.key in map) { exitImmersive(); handleDelta(map[e.key], WHEEL_K, e); }
     });
 
     // If page is scrolled (reload, anchor), keep it black
@@ -67,8 +77,8 @@
 
     /* ---------- Controls ---------- */
     const toggleIcons = (btn, firstSel, secondSel, showSecond) => {
-        btn.querySelector(firstSel).hidden = showSecond;
-        btn.querySelector(secondSel).hidden = !showSecond;
+        btn.querySelector(firstSel).toggleAttribute('hidden', showSecond);
+        btn.querySelector(secondSel).toggleAttribute('hidden', !showSecond);
     };
 
     soundBtn.addEventListener('click', () => {
@@ -88,12 +98,20 @@
         const req = hero.requestFullscreen || hero.webkitRequestFullscreen;
         if (req) req.call(hero);
         hero.classList.add('is-immersive');
+        toggleIcons(fullBtn, '.icon--enter', '.icon--exit', true);
     });
 
     const onFullscreenChange = () => {
         const active = document.fullscreenElement || document.webkitFullscreenElement;
-        if (!active) hero.classList.remove('is-immersive');
+        if (!active) {
+            hero.classList.remove('is-immersive');
+            fullBtn.classList.remove('is-active');
+            toggleIcons(fullBtn, '.icon--enter', '.icon--exit', false);
+        }
     };
     document.addEventListener('fullscreenchange', onFullscreenChange);
     document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+    document.querySelectorAll('.ctrl').forEach((btn) =>
+        btn.addEventListener('click', () => btn.classList.toggle('is-active'))
+    );
 })();
