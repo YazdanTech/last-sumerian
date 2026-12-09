@@ -16,7 +16,7 @@
   <meta name="theme-color" content="#000000">
   <link rel="stylesheet" href="./index.css">
   <link rel="stylesheet" href="./footer.css">
-  <link rel="stylesheet" href="./hero-1.css">
+  <link rel="stylesheet" href="./hero.css">
 
   <!-- font and stuff -->
 
@@ -72,92 +72,19 @@
 
   <main class="page-content">
 
-    <!-- HERO -->
-    <!-- <section class="section section-hero" id="hero" data-stage="hero" aria-labelledby="hero-title">
-      <div class="hero-track" data-hero-track>
-        <div class="hero-stage" data-hero-stage>
-
-          <div class="hero-video-wrap">
-            <video class="hero-video" muted playsinline preload="auto" disablepictureinpicture
-              poster="./assets/images/hero-poster.jpg" data-hero-video>
-              <source src="./assets/videos/hero/hero-mobile.mp4" type="video/mp4" media="(max-width: 700px)">
-              <source src="./assets/videos/hero/hero.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="hero-gradient" aria-hidden="true"></div>
-
-          <div class="scene scene-1" data-scene="1" data-fx="b">
-            <p class="scene-text" data-split>Before cinema had limits.</p>
-          </div>
-
-          <div class="scene scene-2" data-scene="2" data-fx="b" aria-hidden="true">
-            <p class="scene-text">A story older<br>than civilization.</p>
-          </div>
-
-          <div class="scene scene-1" data-scene="3" data-fx="b">
-            <p class="scene-text" data-split>Imagination, unbound.</p>
-          </div>
-
-          <div class="scene scene-2" data-scene="4" data-fx="b" aria-hidden="true">
-            <p class="scene-text">AI is the instrument.<br>Not the storyteller.</p>
-          </div>
-
-          <div class="scene scene-1" data-scene="5" data-fx="a">
-            <p class="scene-text" data-split>Original worlds. Original films.</p>
-          </div>
-
-          <div class="scene scene-2" data-scene="6" data-fx="b" aria-hidden="true">
-            <p class="scene-text">From one idea<br>to an entire universe.</p>
-          </div>
-
-          <div class="scene scene-1" data-scene="7" data-fx="a">
-            <p class="scene-text" data-split>Built for partners who think bigger.</p>
-          </div>
-
-          <div class="hero-content" data-hero-content>
-            <h1 class="hero-title" id="hero-title" data-reveal data-title>
-              <span class="liquid-text-three">Last Sumerian</span>
-            </h1>
-            <p class="hero-eyebrow liquid-text-2" data-reveal>independent film studio</p>
-            <p class="hero-tagline" data-reveal>building original cinematic worlds.</p>
-            <p class="hero-sub" data-reveal>A creative development partner for the global entertainment industry.</p>
-            <div class="hero-actions" data-reveal data-actions>
-              <div class="special-btn-container">
-                <a class="button button-primary" href="https://www.youtube.com/@meysamderees" target="_blank"
-                  rel="noopener">Expertise</a>
-                <div class="first-line"></div>
-                <div class="second-line"></div>
-                <div class="third-line"></div>
-              </div>
-              <div class="special-btn-container special-btn-container-2">
-                <a class="button button-secondary" href="https://www.youtube.com/@meysamderees" target="_blank"
-                  rel="noopener">Contact us</a>
-                <div class="first-line"></div>
-                <div class="second-line"></div>
-                <div class="third-line"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="scroll-hint" data-scroll-hint aria-hidden="true">
-            <span>Scroll</span><i></i>
-          </div>
-
-        </div>
-      </div>
-    </section> -->
-
     <section class="hero" id="hero">
-      <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="auto">
-        <source src="./assets/videos/hero/hero-background.mp4" type="video/mp4">
+      <video class="hero__video" id="heroVideo" muted loop playsinline preload="none"
+        poster="./assets/images/hero/hero-poster.jpg">
+        <source data-src="./assets/videos/hero/hero-background.mp4" type="video/mp4">
       </video>
       <div class="hero__overlay"></div>
+      <div class="hero__blackout" id="heroBlackout"></div>
 
       <div class="hero-content" data-hero-content>
         <h1 class="hero-title" id="hero-title" data-reveal data-title>
           <span class="liquid-text-three">Last Sumerian</span>
         </h1>
-        <p class="hero-eyebrow liquid-text-2" data-reveal>independent film studio</p>
+        <p class="hero-eyebrow liquid-text-two" data-reveal>independent film studio</p>
         <div class="hero-actions" data-reveal data-actions>
           <a class="button button-primary" href="https://www.youtube.com/@meysamderees" target="_blank"
             rel="noopener">Expertise</a>
@@ -170,10 +97,6 @@
       <div class="hero__bottom">
         <div class="hero__content" data-ui>
           <p class="hero__quote">Ancient stories, reborn through artificial minds.</p>
-          <div class="hero__actions">
-            <a href="#expertise" class="btn btn--primary">Our Expertise</a>
-            <a href="#contact" class="btn btn--ghost">Contact Us</a>
-          </div>
         </div>
 
         <div class="hero__controls" data-ui>
@@ -365,7 +288,7 @@
           <div class="stat-body">
             <span class="stat-label">YouTube Subscribers</span>
             <p class="stat-progress">
-              <span class="stat-value stat-value-current" data-count-to="66000">66K</span>
+              <span class="stat-value stat-value-current" data-count-to="86000">86K</span>
               <span class="stat-arrow" aria-hidden="true">→</span>
               <span class="stat-value stat-value-target">100k</span>
             </p>
@@ -374,7 +297,7 @@
         <li class="stat-item stat-item-center">
           <div class="stat-body stat-body-2">
             <span class="stat-label">Views across social media</span>
-            <p class="stat-value" data-count-to="1000000">1M+</p>
+            <p class="stat-value" data-count-to="20000000">20M+</p>
           </div>
         </li>
         <li class="stat-item stat-item-center">
@@ -1174,7 +1097,7 @@
   <script src="./index.js" defer></script>
   <!-- <script src="./hero.js" defer></script> -->
   <script src="./brands.js" defer></script>
-  <script src="./hero-1.js" defer></script>
+  <script src="./hero.js" defer></script>
   <script src="./config.js"></script>
   <script src="./whatsapp-cta.js"></script>
 </body>
