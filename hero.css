@@ -27,6 +27,7 @@
     z-index: var(--z-stage);
     background: linear-gradient(to top, var(--color-overlay), transparent 50%);
     pointer-events: none;
+    transition: all 0.3s ease;
 }
 
 /* Scroll blackout: behind text, above video */
@@ -178,7 +179,7 @@
         padding: var(--space-7);
     }
     .hero__content { max-width: 560px; }
-    .hero__quote { font-size: var(--font-size-xl); }
+    .hero__quote { font-size: var(--font-size-lg); }
     .hero__controls { flex-direction: row; gap: var(--space-3); }
     .ctrl { width: 48px; height: 48px; }
 }
