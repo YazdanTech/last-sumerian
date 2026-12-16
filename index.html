@@ -14,9 +14,11 @@
     content="Original films, sci-fi series and cinematic worlds. Human vision, AI as the instrument.">
   <meta property="og:image" content="./assets/images/og-cover.jpg">
   <meta name="theme-color" content="#000000">
-  <link rel="stylesheet" href="./index.css">
-  <link rel="stylesheet" href="./footer.css">
-  <link rel="stylesheet" href="./hero.css">
+  <link rel="stylesheet" href="./styles/index.css">
+  <link rel="stylesheet" href="./styles/footer.css">
+  <link rel="stylesheet" href="./styles/hero.css">
+  <link rel="stylesheet" href="./styles/nav.css">
+  <link rel="stylesheet" href="./styles/section-transition.css">
 
   <!-- font and stuff -->
 
@@ -42,33 +44,70 @@
 
 <body class="page-index">
 
-  <!-- Fixed background stage: layers swap as each section scrolls past -->
+  <header class="top-nav">
+    <a href="#home" class="brand">Last Sumerian</a>
+    <nav class="top-links" aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#original-production">Original production</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#collaborations">Collaborations</a>
+    </nav>
+    <a href="#contact" class="top-contact">Contact us</a>
+  </header>
+
+  <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="side-nav">
+    <span></span>
+    <span></span>
+  </button>
+
+  <div class="overlay"></div>
+
+  <aside class="side-nav" id="side-nav" inert>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#original-production">Original production</a></li>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#collaborations">Collaborations</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="contact-btn">Contact us</a>
+  </aside>
+
+  <!-- Stage background: each layer is a 3-slot row (column on phone) -->
   <div class="stage-background" aria-hidden="true">
-    <div class="stage-layer stage-layer-video is-active" data-stage-for="hero-transition">
-      <video class="stage-media" muted loop playsinline preload="metadata" poster="./assets/images/new/universe-3.png">
-        <source src="./assets/videos/39.1-invideo-seedance_2_0 (3).mp4" type="video/mp4">
-      </video>
-    </div>
-    <div class="stage-layer stage-layer-video" data-stage-for="about-transition">
-      <!-- <img class="stage-media" src="./assets/images/c9b6c05d96cc6a582f05fc61cbbb41c9.jpg" alt="" loading="lazy"> -->
-      <video class="stage-media" muted loop playsinline preload="metadata" poster="./assets/images/new/universe-3.png">
-        <source src="./assets/videos/hf_20260731_123210_ba06cd73-b209-4095-bb86-d18632b7edec.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div class="stage-layer stage-layer-video is-active" data-stage-for="development-transition">
-      <video class="stage-media" muted loop playsinline preload="metadata" poster="./assets/images/new/universe-3.png">
-        <source src="./assets/videos/Seedance_2_Timeline_Promp...ly_while_remaining_hidden.mp4" type="video/mp4">
-      </video>
-    </div>
-    <!-- <div class="stage-layer stage-layer-text" data-stage-for="development-transition">
+
+    <!-- Layout A: video | text | video -->
+    <div class="stage-layer" data-stage-for="original-production-transition">
+
+      <video class="stage-video" src="./assets/videos/Seedance_2_Timeline_Promp...ly_while_remaining_hidden.mp4" muted
+        loop playsinline></video>
       <p class="stage-text">From an idea to an entire cinematic universe.</p>
-    </div> -->
-    <!-- <div class="stage-layer stage-layer-video" data-stage-for="brands-transition">
-      <video class="stage-media" muted loop playsinline preload="none" poster="./assets/images/stage-brands.jpg">
-        <source src="./assets/videos/video (4).mp4" type="video/mp4">
-      </video>
-    </div> -->
+      <video class="stage-video" src="./assets/videos/Seedance_2_Timeline_Promp...ly_while_remaining_hidden.mp4" muted
+        loop playsinline></video>
+    </div>
+
+    <!-- Layout B (vice versa): text | video | text -->
+    <div class="stage-layer" data-stage-for="about-transition">
+      <p class="stage-text">From an idea</p>
+      <video class="stage-video" src="./assets/videos/39.1-invideo-seedance_2_0 (3).mp4" muted loop playsinline></video>
+      <p class="stage-text">to an entire cinematic universe.</p>
+    </div>
+
   </div>
+
+  <!-- Section transitions: put ANY code inside .transition-content -->
+  <!-- <section class="section-transition" id="hero-transition" data-stage="hero-transition">
+    <h2 class="transition-text">Hero transition</h2>
+    <div class="transition-content">
+    </div>
+  </section>
+
+  <section class="section-transition" id="development-transition" data-stage="development-transition">
+    <h2 class="transition-text">Development transition</h2>
+    <div class="transition-content">
+    </div>
+  </section> -->
 
   <main class="page-content">
 
@@ -85,13 +124,6 @@
           <span class="liquid-text-three">Last Sumerian</span>
         </h1>
         <p class="hero-eyebrow liquid-text-two" data-reveal>independent film studio</p>
-        <div class="hero-actions" data-reveal data-actions>
-          <a class="button button-primary" href="https://www.youtube.com/@meysamderees" target="_blank"
-            rel="noopener">Expertise</a>
-
-          <a class="button button-secondary" href="https://www.youtube.com/@meysamderees" target="_blank"
-            rel="noopener">Contact us</a>
-        </div>
       </div>
 
       <div class="hero__bottom">
@@ -144,7 +176,7 @@
     </section>
 
     <!-- BETWEEN: hero to productions -->
-    <div class="section-transition" data-stage="hero-transition" aria-hidden="true"></div>
+    <div class="section-transition" data-stage="original-production-transition" aria-hidden="true"></div>
 
     <!-- ORIGINAL PRODUCTIONS -->
     <section class="section section-productions" id="original-productions" aria-labelledby="productions-title">
@@ -869,8 +901,6 @@
 
     </section>
 
-
-
     <footer class="development-footer">
       <p class="development-closing">Have an idea? Let’s build your universe.</p>
       <a class="button button-primary" href="./contact/?service=creative-project">Start a Creative Project</a>
@@ -1101,12 +1131,13 @@
 
   </main>
 
-  <script src="./index.js" defer></script>
-  <!-- <script src="./hero.js" defer></script> -->
-  <script src="./brands.js" defer></script>
-  <script src="./hero.js" defer></script>
-  <script src="./config.js"></script>
-  <script src="./whatsapp-cta.js"></script>
+  <script src="./scripts/index.js" defer></script>
+  <script src="./scripts/brands.js" defer></script>
+  <script src="./scripts/hero.js" defer></script>
+  <script src="./scripts/config.js"></script>
+  <script src="./scripts/whatsapp-cta.js"></script>
+  <script src="./scripts/section-transition.js"></script>
+  <script src="./scripts/nav.js"></script>
 </body>
 
 </html>

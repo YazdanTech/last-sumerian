@@ -6,46 +6,11 @@
   // const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const prefersReducedMotion = false;
 
-  /* ---------- Fixed stage background ---------- */
-
-  const initStage = () => {
-    const layers = $$('.stage-layer');
-    const triggers = $$('[data-stage]');
-    if (!layers.length || !triggers.length) return;
-
-    const setActiveLayer = (key) => {
-      layers.forEach((layer) => {
-        const isActive = layer.dataset.stageFor === key;
-        layer.classList.toggle('is-active', isActive);
-
-        const video = $('video', layer);
-        if (!video) return;
-        if (isActive) {
-          video.preload = 'auto';
-          video.play().catch(() => { });
-        } else {
-          video.pause();
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveLayer(entry.target.dataset.stage);
-        });
-      },
-      { rootMargin: '-80% 0px -20% 0px', threshold: 0 }
-    );
-
-    triggers.forEach((trigger) => observer.observe(trigger));
-    setActiveLayer('hero');
-  };
 
   /* ---------- Hero video: pause when off screen ---------- */
 
   const initHeroVideo = () => {
-    const video = $('.hero-video');
+    const video = $('.hero__video');
     if (!video) return;
 
     if (prefersReducedMotion) {
@@ -246,19 +211,6 @@
     counters.forEach((counter) => observer.observe(counter));
   };
 
-  /* ---------- Brands marquee: duplicate for seamless loop ---------- */
-
-  const initMarquee = () => {
-    const marquee = $('.brands-marquee');
-    if (!marquee) return;
-
-    $$('.brands-marquee-item', marquee).forEach((item) => {
-      const clone = item.cloneNode(true);
-      clone.setAttribute('aria-hidden', 'true');
-      $('img', clone).alt = '';
-      marquee.appendChild(clone);
-    });
-  };
 
   /* ---------- Expertise scroller: keyboard support ---------- */
   const initExpertiseScroller = () => {
@@ -350,13 +302,11 @@
   /* ---------- Init ---------- */
 
   const init = () => {
-    initStage();
     initHeroVideo();
     initProductionsScroller();
     initDialogs();
     initCountUp();
     initProductionsSnap();
-    initMarquee();
     initExpertiseScroller();
     initExpertiseStacks();
   };

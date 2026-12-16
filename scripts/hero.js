@@ -37,7 +37,10 @@
         fullBtn.classList.remove('is-active');
         toggleIcons(fullBtn, '.icon--enter', '.icon--exit', false);
     };
-    const apply = () => { blackout.style.opacity = p; };
+    const apply = () => {
+        blackout.style.opacity = p;
+        hero.style.setProperty('--reveal', p);
+    };
     apply();
 
     // returns true if the event was consumed
@@ -66,7 +69,6 @@
 
     window.addEventListener('keydown', (e) => {
         const map = { ArrowDown: 100, PageDown: 300, ' ': 300, ArrowUp: -100, PageUp: -300 };
-        if (e.key in map) handleDelta(map[e.key], WHEEL_K, e);
         if (e.key in map) { exitImmersive(); handleDelta(map[e.key], WHEEL_K, e); }
     });
 
