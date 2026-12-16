@@ -38,7 +38,12 @@
     let dir = 0; // 1 = down, -1 = up
     let snapping = false;
     let timer;
-    let touchStartY = 0;
+    const syncLock = () => {
+      const aligned = Math.abs(section.getBoundingClientRect().top) < 2;
+      scroller.style.overflowY = aligned ? 'auto' : 'hidden';
+    };
+    syncLock();
+    window.addEventListener('resize', syncLock);
 
     const check = () => {
       if (snapping) return;
@@ -72,6 +77,7 @@
       const y = window.scrollY;
       if (y !== lastY) dir = y > lastY ? 1 : -1;
       lastY = y;
+      syncLock();
       schedule();
     }, { passive: true });
 
@@ -263,41 +269,41 @@
   };
 
   const initExpertiseStacks = () => {
-  document.querySelectorAll('.expertise-gallery').forEach((gallery) => {
-    const items = [...gallery.querySelectorAll('.stack-item')];
-    const controls = gallery.querySelector('.stack-controls');
-    const n = items.length;
-    if (!n) return;
-    if (n < 2) { if (controls) controls.hidden = true; return; }
+    document.querySelectorAll('.expertise-gallery').forEach((gallery) => {
+      const items = [...gallery.querySelectorAll('.stack-item')];
+      const controls = gallery.querySelector('.stack-controls');
+      const n = items.length;
+      if (!n) return;
+      if (n < 2) { if (controls) controls.hidden = true; return; }
 
-    let current = 0;
-    let locked = false;
-    const DURATION = 1000; // keep in sync with CSS transition
+      let current = 0;
+      let locked = false;
+      const DURATION = 1000; // keep in sync with CSS transition
 
-    const render = () => {
-      items.forEach((item, i) => {
-        const pos = (i - current + n) % n;
-        item.dataset.pos = pos < 3 ? pos : 'hidden';
-        item.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
-        const btn = item.querySelector('.orbit-button');
-        if (btn) btn.tabIndex = pos === 0 ? 0 : -1;
-      });
-    };
+      const render = () => {
+        items.forEach((item, i) => {
+          const pos = (i - current + n) % n;
+          item.dataset.pos = pos < 3 ? pos : 'hidden';
+          item.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
+          const btn = item.querySelector('.orbit-button');
+          if (btn) btn.tabIndex = pos === 0 ? 0 : -1;
+        });
+      };
 
-    const go = (dir) => {
-      if (locked) return;
-      locked = true;
-      current = (current + dir + n) % n;
+      const go = (dir) => {
+        if (locked) return;
+        locked = true;
+        current = (current + dir + n) % n;
+        render();
+        setTimeout(() => { locked = false; }, DURATION);
+      };
+
+      gallery.querySelector('[data-stack-nav="next"]').addEventListener('click', () => go(1));
+      gallery.querySelector('[data-stack-nav="prev"]').addEventListener('click', () => go(-1));
+
       render();
-      setTimeout(() => { locked = false; }, DURATION);
-    };
-
-    gallery.querySelector('[data-stack-nav="next"]').addEventListener('click', () => go(1));
-    gallery.querySelector('[data-stack-nav="prev"]').addEventListener('click', () => go(-1));
-
-    render();
-  });
-};
+    });
+  };
 
   /* ---------- Init ---------- */
 

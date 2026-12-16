@@ -1583,6 +1583,7 @@ h4 {
     gap: var(--space-4);
     justify-items: center;
     text-align: center;
+    background-color: var(--color-bg);
     padding: var(--section-padding) var(--container-padding);
 }
 

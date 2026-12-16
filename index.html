@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="./styles/hero.css">
   <link rel="stylesheet" href="./styles/nav.css">
   <link rel="stylesheet" href="./styles/section-transition.css">
+  <link rel="stylesheet" href="./styles/stage-layer-production.css">
 
   <!-- font and stuff -->
 
@@ -78,20 +79,59 @@
   <div class="stage-background" aria-hidden="true">
 
     <!-- Layout A: video | text | video -->
-    <div class="stage-layer" data-stage-for="original-production-transition">
+    <div class="stage-layer ls" data-stage-for="original-production-transition">
 
-      <video class="stage-video" src="./assets/videos/Seedance_2_Timeline_Promp...ly_while_remaining_hidden.mp4" muted
-        loop playsinline></video>
-      <p class="stage-text">From an idea to an entire cinematic universe.</p>
-      <video class="stage-video" src="./assets/videos/Seedance_2_Timeline_Promp...ly_while_remaining_hidden.mp4" muted
-        loop playsinline></video>
-    </div>
+      <div class="ls-intro">
+        <h2 class="ls-title">Beyond imagination.<br>Beyond cinema.</h2>
+        <p class="ls-desc">An independent film studio in Dubai. We make original films and series, and help others build
+          theirs.</p>
+      </div>
 
-    <!-- Layout B (vice versa): text | video | text -->
-    <div class="stage-layer" data-stage-for="about-transition">
-      <p class="stage-text">From an idea</p>
-      <video class="stage-video" src="./assets/videos/39.1-invideo-seedance_2_0 (3).mp4" muted loop playsinline></video>
-      <p class="stage-text">to an entire cinematic universe.</p>
+      <div class="ls-marquee">
+        <p class="ls-label">Work with us on</p>
+        <div class="ls-row">
+          <ul>
+            <li>Films</li>
+            <li>Series</li>
+            <li>Commercials</li>
+            <li>Music videos</li>
+            <li>Original IP</li>
+            <li>Story development</li>
+            <li>Worldbuilding</li>
+          </ul>
+          <ul aria-hidden="true">
+            <li>Films</li>
+            <li>Series</li>
+            <li>Commercials</li>
+            <li>Music videos</li>
+            <li>Original IP</li>
+            <li>Story development</li>
+            <li>Worldbuilding</li>
+          </ul>
+        </div>
+        <div class="ls-row ls-row--reverse">
+          <ul>
+            <li>Character design</li>
+            <li>Concept art</li>
+            <li>Previs</li>
+            <li>Sponsorship</li>
+            <li>Brand partnerships</li>
+            <li>Investment</li>
+            <li>Co-production</li>
+          </ul>
+          <ul aria-hidden="true">
+            <li>Character design</li>
+            <li>Concept art</li>
+            <li>Previs</li>
+            <li>Sponsorship</li>
+            <li>Brand partnerships</li>
+            <li>Investment</li>
+            <li>Co-production</li>
+          </ul>
+        </div>
+      </div>
+
+
     </div>
 
   </div>
@@ -391,10 +431,7 @@
     </section>
 
     <!-- BETWEEN: audience to development -->
-    <div class="section-transition section-transition-text" data-stage="development-transition">
-      <p class="transition-text">From an idea to an entire cinematic universe.</p>
-    </div>
-    <!-- CREATIVE DEVELOPMENT & IP CREATION -->
+
     <!-- CREATIVE DEVELOPMENT & IP CREATION -->
     <section class="section section-development" id="creative-development" aria-labelledby="development-title">
       <header class="development-header">
