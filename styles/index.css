@@ -405,7 +405,7 @@ h4 {
 .production-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, var(--color-bg) 0%, rgba(14, 14, 16, 0.6) 45%, rgba(14, 14, 16, 0.15) 100%);
+    background: linear-gradient(to right, var(--color-bg) 0%, rgba(14, 14, 16, 0.6) 45%, rgba(14, 14, 16, 0.15) 100%);
 }
 
 .production-content {
@@ -618,6 +618,7 @@ h4 {
     position: relative;
     padding: var(--section-padding) var(--container-padding);
     background: var(--color-bg);
+    border-top: 1px solid var(--color-primary-light)
 }
 
 .about-inner {
@@ -1695,7 +1696,7 @@ h4 {
 
 .section-transition-brands {
     position: relative;
-    min-height: 120svh;
+    min-height: 100svh;
     overflow: hidden;
     display: flex;
     align-items: center;
