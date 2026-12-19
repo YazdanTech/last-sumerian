@@ -1697,7 +1697,7 @@ h4 {
 
 .section-transition-brands {
     position: relative;
-    min-height: 100svh;
+    min-height: 120svh;
     overflow: hidden;
     display: flex;
     align-items: center;

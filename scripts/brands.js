@@ -10,7 +10,7 @@
   const LINE_ALPHA = 0.35;  // line opacity at the outer edge
   const INNER = 0.6;        // inner stopper hexagon size (x MIN)
   const SEGMENTS = 48;      // line fade smoothness
-  const LOGO_SCALE = 0.3;   // logo height relative to hexagon radius
+  const LOGO_SCALE = 0.6;   // logo height relative to hexagon radius
   const LOGOS_PER_RING = 3; // logos on each logo hexagon (max 6)
 
   const STEP = 0.3;   // seconds between hexagons lighting up
@@ -18,7 +18,7 @@
   const FADE = 1;
   const PULSE_ALPHA = 1;    // peak opacity of the flash
   const PULSE_WIDTH = 0;    // extra line width at peak
-  const PULSE_GLOW = 30;    // glow blur at peak
+  const PULSE_GLOW = 0;    // glow blur at peak
 
   // pre-render logos once (grayscale + brighter) so no filter runs per frame
   const logos = [...section.querySelectorAll('.brands-marquee-logo')].map((el) => {
@@ -126,7 +126,6 @@ lctx.stroke();
     ctx.save();
     ctx.translate(w / 2, h / 2);
     ctx.strokeStyle = color;
-    ctx.shadowColor = color;
 
     let topId = null;
     const age = (now - pulseStart) / 1000;
@@ -148,9 +147,7 @@ lctx.stroke();
 
       ctx.globalAlpha = Math.min(1, alpha + k * PULSE_ALPHA);
       ctx.lineWidth = 1 + t * 2.5 + k * PULSE_WIDTH;
-      ctx.shadowBlur = k * PULSE_GLOW;
       hexagon(rad);
-      ctx.shadowBlur = 0;
 
       const u = Math.log(rad / innerR) / Math.log(maxR * 1.5 / innerR);
       const PEAK = 0.5;

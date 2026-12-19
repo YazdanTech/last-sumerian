@@ -22,7 +22,6 @@ a {
     height: 72px;
     border: 1px solid transparent;
     box-sizing: border-box;
-    border-radius: 999px;
     transition: 2s ease all;
     padding: 0 var(--container-padding);
 }
@@ -212,33 +211,32 @@ a {
         padding: 0 var(--space-5);
     }
 
-    
-.top-nav.scrolled::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    opacity: 1;
-    right: 0;
-    height: 1px;
-    transition: 2s ease all;
-    background: linear-gradient(to right,
-            transparent 20%,
-            var(--color-primary-light),
-            transparent 80%);
-}
 
-.top-nav.scrolled::after {
-    bottom: 0;
-    opacity: 1;
-}
+    .top-nav.scrolled::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        opacity: 1;
+        right: 0;
+        height: 1px;
+        transition: 2s ease all;
+        background: linear-gradient(to right,
+                transparent 20%,
+                var(--color-primary-light),
+                transparent 80%);
+    }
 
-.top-nav.scrolled {
-    backdrop-filter: blur(20px);
-    transition: 1s ease all;
-    margin: 10px;
-    border-radius: 999px;
-    border: 1px solid var(--color-border);
-}
+    .top-nav.scrolled::after {
+        bottom: 0;
+        opacity: 1;
+    }
+
+    .top-nav.scrolled {
+        backdrop-filter: blur(20px);
+        transition: 1s ease all;
+        padding:2px 16px;
+        height: 60px;
+    }
 
     .brand {
         justify-self: start;
@@ -270,15 +268,24 @@ a {
         backdrop-filter: blur(5px);
         box-shadow: 0 0 10px var(--color-primary-light);
         color: var(--color-text);
-        transition: all 3s ease;
+        border-radius: 0;
+        transition:
+            background-color 2s ease,
+            box-shadow 2s ease,
+            color 2s ease,
+            border-color 2s ease,
+            border-radius 2s ease;
     }
 
     .top-contact:hover {
         background-color: rgba(0, 0, 0, 0.555);
-        transition: all 0.4s ease;
         box-shadow: 0 0 20px var(--color-primary-light);
         color: var(--color-primary-light);
-
+        transition:
+            background-color 0.4s ease,
+            box-shadow 0.4s ease,
+            color 0.4s ease,
+            border-color 0.4s ease,
 
     }
 
