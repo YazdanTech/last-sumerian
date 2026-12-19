@@ -302,6 +302,10 @@
       gallery.querySelector('[data-stack-nav="prev"]').addEventListener('click', () => go(-1));
 
       render();
+
+      document.querySelectorAll('.orbit-image').forEach(v => {
+        if (v.tagName === 'VIDEO') v.play().catch(() => { });
+      });
     });
   };
 
