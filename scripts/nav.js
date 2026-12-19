@@ -32,3 +32,10 @@ document.addEventListener('keydown', (e) => {
 window.matchMedia('(min-width: 900px)').addEventListener('change', (e) => {
   if (e.matches) setMenu(false);
 });
+
+function updateTopNav() {
+  topNav.classList.toggle('scrolled', window.scrollY > 10);
+}
+
+window.addEventListener('scroll', updateTopNav, { passive: true });
+updateTopNav();

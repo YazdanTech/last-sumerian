@@ -20,9 +20,32 @@ a {
     display: flex;
     align-items: center;
     height: 72px;
+    border: 1px solid transparent;
+    box-sizing: border-box;
+    border-radius: 999px;
+    transition: 2s ease all;
     padding: 0 var(--container-padding);
-    background: transparent;
 }
+
+.top-nav::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    opacity: 0;
+    height: 1px;
+    transition: 1s ease all;
+    background: linear-gradient(to right,
+            transparent 20%,
+            var(--color-primary-light),
+            transparent 80%);
+}
+
+.top-nav::after {
+    bottom: 0;
+    opacity: 0;
+}
+
 
 .brand {
     font-family: var(--font-family-special);
@@ -188,6 +211,34 @@ a {
         gap: var(--space-4);
         padding: 0 var(--space-5);
     }
+
+    
+.top-nav.scrolled::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    opacity: 1;
+    right: 0;
+    height: 1px;
+    transition: 2s ease all;
+    background: linear-gradient(to right,
+            transparent 20%,
+            var(--color-primary-light),
+            transparent 80%);
+}
+
+.top-nav.scrolled::after {
+    bottom: 0;
+    opacity: 1;
+}
+
+.top-nav.scrolled {
+    backdrop-filter: blur(20px);
+    transition: 1s ease all;
+    margin: 10px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+}
 
     .brand {
         justify-self: start;

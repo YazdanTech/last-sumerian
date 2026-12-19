@@ -101,7 +101,7 @@
 
 
     .ls-title {
-        font-size: clamp(2.5rem, min(5vw, 9svh), 4.5rem);
+        font-size: clamp(3.5rem, min(5vw, 9svh), 7.5rem);
     }
 
     .ls .ls-desc {
@@ -124,7 +124,8 @@
     }
 
     .ls-title {
-        font-size: 1.6rem;
+        font-size: clamp(3.5rem, min(5vw, 9svh), 7.5rem);
+
     }
 
     .ls .ls-desc {

@@ -71,7 +71,7 @@
 /* Section transitions */
 .section-transition {
     position: relative;
-    min-height: 200svh;
+    min-height: 120svh;
     display: flex;
     align-items: center;
     justify-content: center;
